@@ -1,0 +1,15 @@
+.container {
+    @include container;
+  }
+  
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  
+    @include media(768px) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+  

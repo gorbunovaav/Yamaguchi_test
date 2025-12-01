@@ -1,0 +1,33 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    width: 100%;
+    font-family: $font-main;
+    background-color: $color-main;
+    color: $color-dark;
+  }
+  
+  img {
+    display: block;
+    height: auto;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  section {
+    margin: 0 auto;
+    width: 1240px;
+    height: 800px;
+    border: 1px solid $color-grey;
+    border-radius: 70px;
+    margin-top: 320px;
+    margin-bottom: 320px;
+  }
+  

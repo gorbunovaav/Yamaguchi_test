@@ -1,11 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Euclid+Circular+A:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <title>Yamaguchi landing</title>
 </head>
+
 <body>
+
+    <div class="semicircle-nav">
+        <div class="semicircle">
+            <div class="icon icon-1 active" data-target="#section1">
+                <div class="icon-dot">
+                </div>
+                <div class="icon-text">ФЕН-СТАЙЛЕР <br> 2 В 1</div>
+            </div>
+            <div class="icon icon-2" data-target="#section2">
+                <div class="icon-dot"></div>
+                <div class="icon-text">СУПЕРЛЁГКИЙ</div>
+            </div>
+            <div class="icon icon-3" data-target="#section3">
+                <div class="icon-dot"></div>
+                <div class="icon-text"><strong>СУПЕРКОМПАКТНЫЙ</strong></div>
+            </div>
+            <div class="icon icon-4" data-target="#section4">
+                <div class="icon-dot"></div>
+                <div class="icon-text">ИННОВАЦИОННЫЙ<br> ЯПОНСКИЙ МОТОР</div>
+            </div>
+            <div class="icon icon-5" data-target="#section5">
+                <div class="icon-dot"></div>
+                <div class="icon-text">ЭФФЕКТ САЛОННОГО <br> ЛАМИНИРОВАНИЯ</div>
+            </div>
+        </div>
+    </div>
+      
+
+    <section id="section1" class="section1">
+        <div class="section1__container">
+            <div class="section1__top">
+                <h1 class="section1__title">ФЕН И СТАЙЛЕР <br> в уникальном дизайне</h1>
+                <span class="section1__subtitle">2 в 1</span>
+            </div>
+               
+            <div class="section1__main-block">
+                <div class="section1__main-block-item">
+                    <span class="section1__main-block-subtitle subtitle1">Фен</span>
+                    <img class="section1__main-block-img img_left" src="assets/images/section1/img_left.png" alt="Фен">
+                </div>
+                <div class="section1__main-block-center">
+                    <img class="img_center" src="assets/images/section1/styler_img.png" alt="Стайлер">
+                </div>
+                <div class="section1__main-block-item">
+                    <span class="section1__main-block-subtitle subtitle2">Стайлер</span>
+                    <img class="section1__main-block-img img_right" src="assets/images/section1/img_right.png" alt="Фен">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section2" class="section2">
+        <div class="section2__corner-block">
+            <span>Не тяжелее <br> чашки кофе</span>
+        </div>
+        <div class="section2__container">
+            <img src="assets/images/section2/main_img.png" alt="">
+            <div class="section2__container-content">
+                <h2 class="section2__container-title">
+                    СУПЕР- <br> ЛЁГКИЙ
+                </h2>
+                <p class="section2__container-main_text">
+                    Уменьшает усталость рук <br> при сушке волос, делая процедуру <br> удобной и приятной даже после <br> напряжённого рабочего дня.
+                </p>
+                <div class="section2__container-weight_block">
+                    500 г
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="section3" class="section3">
+        <div class="section3__container">
+            <div class="section3__container">
+            <div class="section3__container-left">
+                <div class="section3__container-video">
+                    <img src="assets/images/section3/styler.png" alt="">
+                    <span>ВИДЕО</span>
+
+                </div>
+                <div class="section3__container-icon">
+                    <span>ФЕН СКЛАДЫВАЕТСЯ <br> И ПАДАЕТ В СУМОЧКУ</span>
+                </div>
+            </div>
+            <div class="section3__container-right">
+                    <h2 class="section3__container-title">
+                        СУПЕР- <br> КОМПАКТНЫЙ
+                    </h2>
+                    <p class="section3__container-main_text">
+                        Благодаря складной конструкции — <br> он легко убирается в сумочку и его <br>
+                        можно брать в путешествия
+                    </p>
+                    <img src="assets/images/section3/section3_img.png" alt="">
+        </div>
+        </div>
+    </section>
     
+    <section id="section4" class="section4">
+        <div class="section4__container">
+            <div class="section4__container-top">
+                <h2 class="section4__container-title">Для ценителей комфорта <br> и качества в уходе за волосами</h2>
+            <span class="section4__container-subtitle">Бесщеточный мотор BLDC</span>
+            </div>
+            <span class="section4__container-video">ВИДЕО</span>
+            <div class="section4__corner-block">
+                <span>Салонная <br> мощность</span>
+            </div>
+        </div>
+    </section>
+    <section id="section5" class="section5">
+        <h2 class="section5__title">СИЛА ИОНОВ</h2>
+        <div class="section5__container">
+            <span class="section5__container-video">ВИДЕО</span>
+            <div class="section5__info-block1">
+                <div class="section5__info-block1-bubble1">+</div>
+                <div class="section5__info-block1-bubble2">+</div>
+                <span class="section5__info-block1-text"><span>Миллион </span><br> положительных <br> ионов</span>
+            </div>
+            <div class="section5__info-block2">
+                <div class="section5__info-block2-bubble1">-</div>
+                <div class="section5__info-block2-bubble2">-</div>
+                <div class="section5__info-block2-bubble3">-</div>
+                <span class="section5__info-block2-text"><span>2 миллиона</span> <br> отрицательных <br> ионов</span>
+            </div>
+        </div>
+    </section>
+    <script src="scripts/main.js"></script>
 </body>
+
 </html>
