@@ -1,120 +1,105 @@
 class SemicircleNav {
     constructor() {
-        this.icons = document.querySelectorAll('.semicircle .icon');
-        this.sections = document.querySelectorAll('section[id]');
+        this.icons = Array.from(document.querySelectorAll(".semicircle .icon"));
+        this.sections = Array.from(document.querySelectorAll("section[id]"));
 
-        // Параметры эллипса
-        this.centerX = 150;
-        this.centerY = 200;
-        this.radiusX = 180;  // горизонтальный радиус
-        this.radiusY = 110;  // вертикальный радиус
+        this.centerIndex = 2;
+        this.baseAngles = this.icons.map(icon => Number(icon.dataset.angle));
 
-        this.activeIndex = 2; // центральная иконка (из 5)
+        this.currentOffset = 0;
 
         this.init();
-        this.positionIcons();
     }
 
     init() {
-        this.icons.forEach(icon => {
-            icon.addEventListener('click', this.handleIconClick.bind(this));
+        this.icons.forEach((icon, index) => {
+            icon.addEventListener("click", () => this.onIconClick(index));
         });
 
         this.setupScrollObserver();
+        this.applyAngles(true);
     }
 
-    /**
-     * Расставляет иконки по дуге
-     */
-    positionIcons() {
-        const total = this.icons.length;
-        const startAngle = -90;
-        const endAngle = 90;
-    
-        this.icons.forEach((icon, i) => {
-            // угол для каждой иконки
-            const angle = startAngle + ((endAngle - startAngle) * i) / (total - 1);
-            const rad = angle * (Math.PI / 180);
-    
-            // центр дуги и радиусы (под CSS ::before)
-            const centerX = 250; // сдвинуть чуть правее
-            const centerY = 250;
-            const radiusX = 180; 
-            const radiusY = 250;
+    getCurrentAngle(icon) {
+        const transform = getComputedStyle(icon).transform;
+        if (transform === "none") return 0;
 
-    
-            const x = centerX + radiusX * Math.cos(rad);
-            const y = centerY + radiusY * Math.sin(rad);
-    
-            // позиционируем центр иконки в точке (x, y)
-            icon.style.left = `${x}px`;
-            icon.style.top = `${y}px`;
-            icon.style.transform = `translate(-50%, -50%)`;
-    
-            // эффект глубины
-            const distanceFromCenter = Math.abs(i - this.activeIndex);
-            const scale = 1 - distanceFromCenter * 0.15;
-            icon.style.transform += ` scale(${scale})`;
-            icon.style.zIndex = 10 - distanceFromCenter;
-    
-            // текст только для активной иконки
-            const text = icon.querySelector('.icon-text');
-            if (text) {
-                if (i === this.activeIndex) {
-                    icon.classList.add("active");
-                    text.style.opacity = 1;
-                    text.style.transform = "translateY(-50%) translateX(0)";
-                } else {
-                    icon.classList.remove("active");
-                    text.style.opacity = 0;
-                    text.style.transform = "translateY(-50%) translateX(15px)";
-                }
+        const values = transform.match(/matrix\((.+)\)/);
+        if (!values) return 0;
+
+        const parts = values[1].split(", ");
+        const a = parseFloat(parts[0]);
+        const b = parseFloat(parts[1]);
+
+        return Math.round(Math.atan2(b, a) * (180 / Math.PI));
+    }
+
+    applyAngles(skipAnimation = false) {
+        this.icons.forEach((icon, i) => {
+            const targetAngle =
+                this.baseAngles[(i + this.currentOffset + this.icons.length) % this.icons.length];
+            const currentAngle = this.getCurrentAngle(icon);
+            let delta = targetAngle - currentAngle;
+            if (delta > 180) delta -= 360;
+            if (delta < -180) delta += 360;
+            const finalAngle = currentAngle + delta;
+            if (skipAnimation) {
+                icon.style.transition = "none";
+                requestAnimationFrame(() => {
+                    icon.style.transform = `rotate(${finalAngle}deg)`;
+                });
+            } else {
+                icon.style.transition = "transform 0.6s cubic-bezier(.25,.8,.25,1)";
+                icon.style.transform = `rotate(${finalAngle}deg)`;
             }
         });
     }
-    
+
+    setActive(index) {
+        this.icons.forEach(icon => icon.classList.remove("active"));
+        this.icons[index].classList.add("active");
+
+        this.currentOffset = this.centerIndex - index;
+        this.applyAngles();
+    }
+
+    onIconClick(index) {
+        this.setActive(index);
+
+        const target = this.icons[index].dataset.target;
+        const block = document.querySelector(target);
+
+        window.scrollTo({
+            top: block.offsetTop - 50,
+            behavior: "smooth"
+        });
+    }
 
     setupScrollObserver() {
         const observer = new IntersectionObserver(
             entries => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.id;
-                        this.setActiveIcon(id);
-                    }
+                    if (!entry.isIntersecting) return;
+
+                    const id = entry.target.id;
+
+                    const index = this.icons.findIndex(
+                        icon => icon.dataset.target === `#${id}`
+                    );
+
+                    if (index !== -1) this.setActive(index);
                 });
             },
-            { threshold: 0.5, rootMargin: '-20% 0px -20% 0px' }
+            {
+                threshold: 0.5,
+                rootMargin: "-10% 0px -10% 0px"
+            }
         );
 
-        this.sections.forEach(section => observer.observe(section));
-    }
-
-    setActiveIcon(sectionId) {
-        const activeIcon = document.querySelector(`[data-target="#${sectionId}"]`);
-        if (!activeIcon) return;
-
-        this.activeIndex = [...this.icons].indexOf(activeIcon);
-        this.positionIcons();
-    }
-
-    handleIconClick(e) {
-        e.preventDefault();
-
-        const icon = e.currentTarget;
-        this.activeIndex = [...this.icons].indexOf(icon);
-        this.positionIcons();
-
-        const targetId = icon.getAttribute('data-target');
-        const targetSection = document.querySelector(targetId);
-
-        window.scrollTo({
-            top: targetSection.offsetTop - 30,
-            behavior: 'smooth'
-        });
+        this.sections.forEach(sec => observer.observe(sec));
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
     new SemicircleNav();
 });

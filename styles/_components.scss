@@ -11,36 +11,67 @@
   width: 600px;
   height: 600px;
   pointer-events: none;
-  .semicircle::before {
+  
+  &-arc{
+    position: absolute;
+  inset: 0;
+  &::before {
     content: '';
     position: absolute;
     width: 360px;     
-    height: 300px;     
-    left: 0; 
+    height: 530px;    
+    left: -450px; 
     top: 0;  
-    border: 11px solid #625B56;
+    border: 10px solid #625B56;
     border-left: none;
-    border-radius: 0 100% 100% 0;
-    box-shadow: 15.63px 13.17px 24.68px -4.94px rgba(65, 60, 57, 0.21);
-}
+    border-radius: 0 80% 70% 0;
+    box-shadow: 15px 13px 24px -5px rgba(65, 60, 57, 0.21);
+  }
+  }
+  &-icons{
+    transform: rotate(-49deg);
+  }
+ 
 
   .icon {
+    transition: transform 0.6s cubic-bezier(.25,.8,.25,1);
       position: absolute;
       width: 74px;
       height: 74px;
       pointer-events: auto;
       border-radius: 50%;
       background: transparent;
+      top: 50%;
+      left: 50%;
+      transform-origin: -230px center;
+      margin-top: -268px; 
+      margin-left: -335px;
 
       .icon-dot {
           width: 74px;
           height: 74px;
-          background: $color-dark-brown;
-          border-radius: 50%;
-          transition: all 0.3s ease;
-          position: relative;
-          z-index: 2;
-          box-shadow: 16px 14px 30.7px 0px #625B56;
+          background: #ADACAC;
+          stroke: $color-light;
+
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    svg {
+      width: 45px; 
+      height: 45px;
+      
+    }
+    
+    &.active {
+        svg {
+            stroke: $color-dark-brown; 
+        }
+    }
       }
 
       .icon-text {
@@ -52,24 +83,29 @@
           transition: all 0.3s ease;
           pointer-events: none;
           font-size: 12px;
-          color: #333;
+          color: $color-light;
+          font-size: 26px;
           line-height: 1.3;
+          font-weight: 600;
+          width: 400px;
           white-space: nowrap;
+
 
           strong {
               font-weight: 600;
           }
       }
 
- 
       &.active {
           .icon-dot {
               background: $color-light-grey;
-              transform: scale(1.2);
+              transform: scale(1.3) rotate(-10deg);
+
           }
           .icon-text {
               opacity: 1;
-              transform: translateY(-50%) translateX(0);
+              // transform: translateY(-50%) translateX(0) rotate(0deg);
+              transform: translateY(-70px) translateX(10px) rotate(-10deg);
           }
       }
 
@@ -79,6 +115,13 @@
       }
   }
 }
+
+.icon-1 { transform: rotate(-70deg) translateX(150px); }
+.icon-2 { transform: rotate(-35deg) translateX(150px); }
+.icon-3 { transform: rotate(0deg) translateX(150px); }
+.icon-4 { transform: rotate(35deg) translateX(150px); }
+.icon-5 { transform: rotate(70deg) translateX(150px); }
+
 
 .semicircle {
   position: relative;
@@ -127,8 +170,6 @@
       transform: translateX(0);
   }
 }
-
-
 .section1 {
   margin-top: 50px;
   background: radial-gradient(
@@ -772,11 +813,11 @@ span{
   font-size: 35px;
   color: white;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.02); /* очень лёгкое стекло */
+  background: rgba(255, 255, 255, 0.02); 
   box-shadow:
-    inset 0 0 25px rgba(255, 255, 255, 0.35), /* мягкая внутренняя дымка */
-    inset 0 -25px 40px rgba(0, 0, 0, 0.35),  /* нижний объём */
-    0 0 15px rgba(255, 255, 255, 0.18);      /* лёгкое внешнее свечение */
+    inset 0 0 25px rgba(255, 255, 255, 0.35), 
+    inset 0 -25px 40px rgba(0, 0, 0, 0.35),  
+    0 0 15px rgba(255, 255, 255, 0.18);      
 
   backdrop-filter: blur(6px);
 }
